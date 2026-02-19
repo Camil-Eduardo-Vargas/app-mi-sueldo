@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Mi Sueldo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div>
+        <p id="greeting" class="muted">Hola</p>
+        <h1 class="title">Mi Sueldo</h1>
+      </div>
+      <button id="btnTheme" class="icon-btn" type="button" aria-label="Cambiar tema">Tema</button>
+    </header>
+
+    <main class="content">
+      <section id="view-dashboard" class="view active">
+        <article class="hero-card">
+          <p class="hero-label">Disponible</p>
+          <p id="availableAmount" class="hero-amount">$0.00</p>
+          <p id="periodLabel" class="hero-meta">Este mes</p>
+        </article>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Distribucion 50 / 30 / 20</h2>
+            <button id="btnOpenConfig" class="text-btn" type="button">Editar</button>
+          </div>
+
+          <div class="progress-list">
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Necesidades</span>
+                <span id="needAmount">$0 / $0</span>
+              </div>
+              <div class="bar"><div id="needBar" class="bar-fill need"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Deseos</span>
+                <span id="wantAmount">$0 / $0</span>
+              </div>
+              <div class="bar"><div id="wantBar" class="bar-fill want"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-meta">
+                <span>Ahorro</span>
+                <span id="saveAmount">$0 / $0</span>
+              </div>
+              <div class="bar"><div id="saveBar" class="bar-fill save"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Ultimos movimientos</h2>
+            <button class="text-btn" type="button" data-nav="gastos">Ver todo</button>
+          </div>
+          <div id="recentList" class="list"></div>
+        </section>
+      </section>
+
+      <section id="view-gastos" class="view">
+        <section class="panel">
+          <div class="tabs">
+            <button class="tab active" type="button" data-filter="todos">Todos</button>
+            <button class="tab" type="button" data-filter="necesidades">Necesidades</button>
+            <button class="tab" type="button" data-filter="deseos">Deseos</button>
+          </div>
+          <div id="transactionList" class="list"></div>
+        </section>
+      </section>
+
+      <section id="view-metas" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Metas</h2>
+            <button id="btnNewGoal" class="text-btn" type="button">Nueva</button>
+          </div>
+          <div id="goalList" class="list"></div>
+        </section>
+      </section>
+
+      <section id="view-ajustes" class="view">
+        <section class="panel settings">
+          <button id="btnConfigAgain" class="setting-btn" type="button">Configurar sueldo</button>
+          <button id="btnExport" class="setting-btn" type="button">Exportar datos</button>
+          <button id="btnImport" class="setting-btn" type="button">Importar datos</button>
+          <button id="btnReset" class="setting-btn danger" type="button">Borrar todo</button>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="dashboard" type="button">Inicio</button>
+      <button class="nav-btn" data-view="gastos" type="button">Gastos</button>
+      <button class="nav-btn" data-view="metas" type="button">Metas</button>
+      <button class="nav-btn" data-view="ajustes" type="button">Ajustes</button>
+    </nav>
+
+    <button id="fab" class="fab" type="button" aria-label="Nuevo">+</button>
+  </div>
+
+  <div id="modalConfig" class="modal hidden">
+    <div class="overlay" data-close="modalConfig"></div>
+    <div class="modal-card">
+      <h3>Configura tu sueldo</h3>
+      <form id="formConfig">
+        <label for="salaryInput">Sueldo</label>
+        <input id="salaryInput" type="number" min="0" step="0.01" required>
+
+        <label for="freqInput">Frecuencia</label>
+        <select id="freqInput" required>
+          <option value="mensual">Mensual</option>
+          <option value="quincenal">Quincenal</option>
+          <option value="semanal">Semanal</option>
+        </select>
+
+        <label for="currencyInput">Moneda</label>
+        <select id="currencyInput" required>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="MXN">MXN</option>
+          <option value="COP">COP</option>
+        </select>
+
+        <button class="primary" type="submit">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalTx" class="modal hidden">
+    <div class="overlay" data-close="modalTx"></div>
+    <div class="modal-card">
+      <h3>Nuevo movimiento</h3>
+      <form id="formTx">
+        <label for="txAmount">Monto</label>
+        <input id="txAmount" type="number" min="0" step="0.01" required>
+
+        <label for="txConcept">Concepto</label>
+        <input id="txConcept" type="text" required>
+
+        <label for="txCategory">Categoria</label>
+        <select id="txCategory" required>
+          <option value="necesidades">Necesidades</option>
+          <option value="deseos">Deseos</option>
+        </select>
+
+        <button class="primary" type="submit">Guardar gasto</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalGoal" class="modal hidden">
+    <div class="overlay" data-close="modalGoal"></div>
+    <div class="modal-card">
+      <h3>Nueva meta</h3>
+      <form id="formGoal">
+        <label for="goalName">Nombre</label>
+        <input id="goalName" type="text" required>
+
+        <label for="goalTarget">Monto objetivo</label>
+        <input id="goalTarget" type="number" min="0" step="0.01" required>
+
+        <button class="primary" type="submit">Crear meta</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalContrib" class="modal hidden">
+    <div class="overlay" data-close="modalContrib"></div>
+    <div class="modal-card">
+      <h3 id="contribTitle">Aportar a meta</h3>
+      <form id="formContrib">
+        <input id="contribGoalId" type="hidden">
+        <label for="contribAmount">Monto</label>
+        <input id="contribAmount" type="number" min="0" step="0.01" required>
+        <button class="primary" type="submit">Aportar</button>
+      </form>
+    </div>
+  </div>
+
+  <input id="importInput" type="file" accept=".json" class="hidden">
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
